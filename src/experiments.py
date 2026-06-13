@@ -21,3 +21,29 @@ def run_stage_1() -> None:
         response = ask_ollama(prompt)
         print(response)
         print()
+
+from prompt_templates import (
+    ptcf_recursion_prompt,
+    ptcf_constraints_prompt,
+    ptcf_structured_prompt
+)
+
+STAGE_2_PROMPTS = [
+    ("PTCF", ptcf_recursion_prompt()),
+    ("PTCF + Constraints", ptcf_constraints_prompt()),
+    ("PTCF + Structured Output", ptcf_structured_prompt()),
+]
+
+def run_stage_2() -> None:
+    print("=" * 70)
+    print("STAGE 2: STRUCTURED USER PROMPTS (PTCF)")
+    print("=" * 70)
+    for title, prompt in STAGE_2_PROMPTS    :
+        print()
+        print("-" * 70)
+        print(title)
+        print('-' * 70)
+
+        response = ask_ollama(prompt)
+        print(response)
+        print()
